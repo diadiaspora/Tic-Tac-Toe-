@@ -73,6 +73,9 @@ function handleClick(event) {
   if (winner) return;
 
   placePiece(squareIndex);
+
+  console.log(board); // <----
+
   checkForWinner();
   checkForTie();
   switchPlayerTurn();
@@ -89,11 +92,9 @@ function checkForWinner() {
     const b = combo[1];
     const c = combo[2];
 
-    if (
-      board[a] !== "" &&
-      board[a] === board[b] &&
-      board[a] === board[c]
-    ) {
+    console.log(combo, board[a], board[b], board[c]);
+
+    if (board[a] !== "" && board[a] === board[b] && board[a] === board[c]) {
       winner = true;
     }
   });
@@ -110,7 +111,7 @@ function checkForTie() {
 function switchPlayerTurn() {
   if (winner) return;
 
-  turn = turn === "🖤" ? " 🩶" : "🖤";
+  turn = turn === "🖤" ? "🩶" : "🖤";
 }
 
 /*----------------------------- Event Listeners -----------------------------*/
